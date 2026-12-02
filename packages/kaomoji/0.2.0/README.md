@@ -44,7 +44,9 @@ Organized by emotion. Search tags include ASCII descriptors and approximations.
 
 # sources
 
-currently only: https://kaomoji.ru/en/
+currently only:
+- https://kaomoji.ru/en/
+- https://pic2emoji.com/kaomoji/
 
 TODO: add these ?
 
