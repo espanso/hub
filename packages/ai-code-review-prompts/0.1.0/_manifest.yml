@@ -1,0 +1,7 @@
+name: "ai-code-review-prompts"
+title: "AI Code Review & Engineering Prompts"
+description: "13 pure-YAML developer prompt templates for code review, root-cause bug diagnosis, SQL query optimization, security threat modeling, unit testing, and PRDs using clipboard context."
+version: "0.1.0"
+author: "Slashtype"
+homepage: "https://slashtype.co/snippet-packs/ai-prompts-claude-chatgpt"
+tags: ["ai", "prompts", "code-review", "development", "programming", "sql", "security", "productivity"]

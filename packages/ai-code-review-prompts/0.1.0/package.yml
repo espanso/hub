@@ -1,0 +1,119 @@
+# ai-code-review-prompts - Pure-YAML developer prompt snippets for Espanso
+# Contains zero shell commands or external scripts.
+
+global_vars:
+  - name: clipb
+    type: clipboard
+
+matches:
+  - trigger: ":ai-review"
+    label: "Strict code review prompt (clipboard)"
+    replace: |
+      Review the code below for real bugs, race conditions, security flaws, edge cases, and regressions. Skip style nitpicks; list only concrete defects with file/line context and the exact fix:
+
+      ```
+      {{clipb}}
+      ```$|$
+
+  - trigger: ":ai-bugfix"
+    label: "Root-cause bug diagnosis (clipboard)"
+    replace: |
+      Trace the root cause of this failure (do not propose a band-aid or try/catch mask). Explain why it fails, what invariant broke, and give the minimal structural fix:
+
+      Error / logs:
+      ```
+      {{clipb}}
+      ```
+      Context: $|$
+
+  - trigger: ":ai-refactor"
+    label: "Behavior-preserving refactor (clipboard)"
+    replace: |
+      Refactor the code below to simplify control flow, eliminate duplication, and keep strict type safety without changing external behavior or public signatures:
+
+      ```
+      {{clipb}}
+      ```
+
+  - trigger: ":ai-tests"
+    label: "High-signal unit test generator (clipboard)"
+    replace: |
+      Write focused unit tests for the code below covering the happy path, boundary inputs, error handling, and regression edge cases. Avoid brittle implementation mocks:
+
+      ```
+      {{clipb}}
+      ```
+
+  - trigger: ":ai-sqlopt"
+    label: "Postgres / SQL query optimization (clipboard)"
+    replace: |
+      Analyze this SQL query for full table scans, N+1 patterns, lock contention, and missing composite indexes. Provide the optimized query and exact CREATE INDEX statements:
+
+      ```sql
+      {{clipb}}
+      ```
+
+  - trigger: ":ai-threat"
+    label: "Security threat model check (clipboard)"
+    replace: |
+      Run a security review on this design or endpoint: check authentication, authorization/IDOR, input validation, rate limiting, secret exposure, and injection vectors:
+
+      {{clipb}}
+
+  - trigger: ":ai-commit"
+    label: "Commit message from git diff (clipboard)"
+    replace: |
+      Write a concise git commit subject (imperative, <=72 chars) and short body explaining WHY this change was made from the diff below:
+
+      ```diff
+      {{clipb}}
+      ```
+
+  - trigger: ":ai-explain"
+    label: "Explain unfamiliar codebase module (clipboard)"
+    replace: |
+      Explain how this code works: its inputs, state transitions, external side effects, and any non-obvious invariants a maintainer must preserve:
+
+      ```
+      {{clipb}}
+      ```
+
+  - trigger: ":ai-prd"
+    label: "One-page engineering spec / PRD"
+    replace: |
+      Draft a concise 1-page engineering spec for: $|$
+
+      Include:
+      1. Problem & user evidence
+      2. Non-goals
+      3. User flow & edge cases
+      4. Data model / API changes
+      5. Success metric
+
+  - trigger: ":ai-regex"
+    label: "Build and explain regex"
+    replace: |
+      Write a clean, non-catastrophic regular expression for: $|$
+
+      Show matching examples, rejected edge cases, and a brief token-by-token breakdown.
+
+  - trigger: ":ai-schema"
+    label: "Strict JSON Schema contract"
+    replace: |
+      Return ONLY valid JSON matching a strict JSON Schema for: $|$
+
+      Include required fields, explicit types, `additionalProperties: false`, and one valid example payload.
+
+  - trigger: ":ai-sum"
+    label: "Executive summary without fluff (clipboard)"
+    replace: |
+      Summarize the text below into: (1) core outcome in one sentence, (2) key facts and numbers, and (3) open decisions or action items. Keep it crisp with zero filler:
+
+      {{clipb}}
+
+  - trigger: ":ai-rewrite"
+    label: "Tighten prose to plain English (clipboard)"
+    replace: |
+      Rewrite the draft below so it is direct, clear, and natural. Cut jargon, hedging, and filler sentences while keeping every concrete fact:
+
+      {{clipb}}
