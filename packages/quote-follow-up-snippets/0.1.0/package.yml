@@ -1,0 +1,13 @@
+matches:
+  - trigger: ":qsend"
+    replace: "Hi [Name], thanks for the details on [Project]. My quote is [Amount], including [what is included]. I can start on [Date]. Reply here and I will send the next steps. Best, [Your name]"
+  - trigger: ":qd2"
+    replace: "Hi [Name], quick check-in on the quote for [Project]. Did it land okay, and is there anything you would like me to clarify or adjust? Best, [Your name]"
+  - trigger: ":qd5"
+    replace: "Hi [Name], following up on [Project]. If timing or budget is the holdup, I can split the work into a smaller first phase. Want me to put that option together? Best, [Your name]"
+  - trigger: ":qd9"
+    replace: "Hi [Name], last note from me on [Project]. The quote stays open until [Date]. If priorities changed, no problem, just let me know and I will close the loop. Best, [Your name]"
+  - trigger: ":qclose"
+    replace: "Hi [Name], closing the loop on [Project] for now. If it comes back up, reply to this thread and we can pick up from the same quote. Best, [Your name]"
+  - trigger: ":qpay"
+    replace: "Hi [Name], friendly reminder that invoice [Number] for [Amount] was due on [Date]. Happy to resend it if helpful. Thanks, [Your name]"
