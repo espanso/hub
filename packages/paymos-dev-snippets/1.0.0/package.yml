@@ -405,4 +405,4 @@ matches:
 
   - trigger: ":pm-checkout"
     label: "Paymos: Hosted Checkout URL (checkout.paymos.io)"
-    replace: "https://checkout.paymos.io/invoice/$|$"
+    replace: "https://checkout.paymos.io/invoice/"
