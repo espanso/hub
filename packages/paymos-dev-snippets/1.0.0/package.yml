@@ -1,0 +1,408 @@
+# paymos-dev-snippets — Pure-YAML Espanso snippets for Paymos Merchant API integrators
+# Zero shell commands or external scripts. Uses static text, cursor hints ($|$), and built-in forms only.
+# Source & docs: https://paymos.io/docs/overview
+
+matches:
+  - trigger: ":pm-invoice"
+    label: "Paymos: Create Invoice (POST /v1/invoices)"
+    replace: |-
+      POST https://api.paymos.io/v1/invoices
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 <pk_key>:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "project_id": "{{form.project_id}}",
+        "amount": "{{form.amount}}",
+        "currency": "{{form.currency}}",
+        "external_order_id": "{{form.external_order_id}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            Project ID (prj_...): [[project_id]]
+            Amount (decimal string): [[amount]]
+            Currency (ISO 4217 or crypto): [[currency]]
+            External Order ID (idempotency): [[external_order_id]]
+          fields:
+            project_id:
+              default: "prj_example_01"
+            amount:
+              default: "49.99"
+            currency:
+              default: "USD"
+            external_order_id:
+              default: "order-1001"
+
+  - trigger: ":pm-cancel"
+    label: "Paymos: Cancel Invoice (POST /v1/invoices/{id}/cancel)"
+    replace: |-
+      POST https://api.paymos.io/v1/invoices/{{form.invoice_id}}/cancel
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 <pk_key>:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "reason": "{{form.reason}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            Invoice ID (inv_..., awaiting_client only): [[invoice_id]]
+            Cancel Reason (1..500 chars): [[reason]]
+          fields:
+            invoice_id:
+              default: "inv_example_01"
+            reason:
+              default: "Customer requested cancellation"
+
+  - trigger: ":pm-channel"
+    label: "Paymos: Create Payment Channel (POST /v1/payment-channels)"
+    replace: |-
+      POST https://api.paymos.io/v1/payment-channels
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 <pk_key>:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "project_id": "{{form.project_id}}",
+        "external_id": "{{form.external_id}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            Project ID (prj_...): [[project_id]]
+            Payer External ID (max 128 chars): [[external_id]]
+          fields:
+            project_id:
+              default: "prj_example_01"
+            external_id:
+              default: "customer-42"
+
+  - trigger: ":pm-refund"
+    label: "Paymos: Create Refund (POST /v1/refunds)"
+    replace: |-
+      POST https://api.paymos.io/v1/refunds
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 <pk_key>:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "invoice_id": "{{form.invoice_id}}",
+        "mode": "{{form.mode}}",
+        "external_order_id": "{{form.external_order_id}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            Invoice ID (inv_...): [[invoice_id]]
+            Refund Mode (server-calculated): [[mode]]
+            External Order ID (idempotency): [[external_order_id]]
+          fields:
+            invoice_id:
+              default: "inv_example_01"
+            mode:
+              type: choice
+              default: "full"
+              values:
+                - full
+                - overpayment
+            external_order_id:
+              default: "refund-order-1"
+
+  - trigger: ":pm-withdraw"
+    label: "Paymos: Create Withdrawal (POST /v1/withdrawals)"
+    replace: |-
+      POST https://api.paymos.io/v1/withdrawals
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 <rk_key>:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "destination_address": "{{form.destination_address}}",
+        "network": "{{form.network}}",
+        "currency": "{{form.currency}}",
+        "amount": "{{form.amount}}",
+        "external_order_id": "{{form.external_order_id}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            Destination Address: [[destination_address]]
+            Withdrawal Network (11 supported): [[network]]
+            Asset Symbol: [[currency]]
+            Amount (decimal string): [[amount]]
+            External Order ID (idempotency): [[external_order_id]]
+          fields:
+            destination_address:
+              default: "TExampleDestinationAddress0000000000"
+            network:
+              type: choice
+              default: "TRC20"
+              values:
+                - TRC20
+                - ERC20
+                - BEP20
+                - POLYGON
+                - ARBITRUM
+                - OPTIMISM
+                - BASE
+                - TON
+                - AVAX
+                - SOL
+                - PLASMA
+            currency:
+              type: choice
+              default: "USDT"
+              values:
+                - USDT
+                - USDC
+                - USD1
+                - DAI
+                - XAUT
+            amount:
+              default: "100.00"
+            external_order_id:
+              default: "payout-1001"
+
+  - trigger: ":pm-hmac"
+    label: "Paymos: HMAC-SHA256 Request Signing Reference"
+    replace: |-
+      # Paymos Merchant API — HMAC-SHA256 Request Signing Reference
+      # Single API host (Production & Sandbox): https://api.paymos.io
+      # Keys: Payment (pk_live_* / pk_test_*) -> invoices, payment channels, refunds
+      #       Payout  (rk_live_* / rk_test_*) -> withdrawals, balances
+      # Clock sync (anonymous): GET https://api.paymos.io/v1/time
+      # Docs: https://paymos.io/docs/overview
+
+      Authorization: HMAC-SHA256 {api_key}:{base64_hmac_sha256}
+      X-Request-Timestamp: {unix_seconds}
+
+      Canonical string (5 lines joined by "\n"):
+        {timestamp}
+        {UPPERCASE_METHOD}
+        {path}
+        {query_with_leading_question_mark_or_empty}
+        {body_hash}
+
+      Rules:
+      - query: RFC 3986 percent-encoded, sorted by key and repeated value; include leading "?" when non-empty, "" when empty.
+      - body_hash: lowercase hex SHA-256 of exact UTF-8 request body bytes; EMPTY STRING "" when there is no body (never sha256(""), so body-less requests end with a trailing newline).
+      - signature: Base64(HMAC-SHA256(api_secret, canonical_string)).
+
+  - trigger: ":pm-webhook"
+    label: "Paymos: Webhook Verification Checklist & 18 Events"
+    replace: |-
+      # Paymos Webhook Verification Checklist & Canonical Events (18)
+      # Header: X-Webhook-Signature: t={unix_seconds},v1={64_lower_hex}[,v1=...]
+      # Signed payload: "{t}.{raw_utf8_body}" -> lowercase hex HMAC-SHA256(webhook_secret, payload)
+      # Docs: https://paymos.io/docs/webhooks/verify
+
+      Verification checklist:
+      - [ ] Read raw UTF-8 request bytes BEFORE JSON parsing (never re-serialize)
+      - [ ] Reject timestamps outside replay tolerance (recommended 300s)
+      - [ ] Check ALL v1= signatures in constant time (two v1= entries appear during secret rotation; accept if ANY matches)
+      - [ ] Deduplicate on event_id from verified JSON body (never unsigned X-Webhook-Id header)
+      - [ ] Re-fetch terminal invoices via GET /v1/invoices/{invoice_id} and compare amounts as exact decimal strings (never floats)
+
+      Canonical webhook events (18 total):
+      Invoices (9):
+        - invoice.awaiting_payment      (reorg regression only)
+        - invoice.confirming
+        - invoice.underpaid_waiting
+        - invoice.paid                  (fulfill after reverse check)
+        - invoice.paid_over             (fulfill after reverse check)
+        - invoice.underpaid             (manual review; do not fulfill)
+        - invoice.expired
+        - invoice.cancelled
+        - invoice.paid_late             (note-only on closed invoice; do not fulfill)
+      Withdrawals (6):
+        - withdrawal.created
+        - withdrawal.processing
+        - withdrawal.completed
+        - withdrawal.failed
+        - withdrawal.cancelled
+        - withdrawal.completion_rewound
+      Payment Channels (3):
+        - payment_channel.deposit.confirming
+        - payment_channel.deposit.confirmed
+        - payment_channel.deposit.reorged
+
+  - trigger: ":pm-problem"
+    label: "Paymos: RFC 9457 ProblemDetails Error Response"
+    replace: |-
+      HTTP/1.1 {{form.status}} {{form.title}}
+      Content-Type: application/problem+json; charset=utf-8
+      X-Content-Type-Options: nosniff
+      Cache-Control: no-store
+
+      {
+        "type": "https://paymos.io/docs/errors/codes#{{form.code}}",
+        "title": "{{form.title}}",
+        "status": {{form.status}},
+        "detail": "{{form.detail}}",
+        "code": "{{form.code}}",
+        "field": "{{form.field}}"
+      }
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |-
+            HTTP Status: [[status]]
+            Title: [[title]]
+            Error Code: [[code]]
+            Detail: [[detail]]
+            Field (single-field validation): [[field]]
+          fields:
+            status:
+              type: choice
+              default: "400"
+              values:
+                - "400"
+                - "401"
+                - "403"
+                - "404"
+                - "409"
+                - "410"
+                - "429"
+                - "500"
+                - "503"
+            title:
+              default: "Bad Request"
+            code:
+              default: "field_required"
+            detail:
+              default: "Required."
+            field:
+              default: "address"
+
+  - trigger: ":pm-assets"
+    label: "Paymos: Supported Assets (4 Stablecoins + XAUT) & 13 Networks"
+    replace: |-
+      # Paymos Supported Assets & Networks
+      # Docs: https://paymos.io/docs/supported-currencies
+
+      4 Stablecoins (2 invoice decimal places):
+        - USDT
+        - USDC
+        - USD1
+        - DAI
+
+      1 Gold-backed asset (6 invoice decimal places — separate from stablecoins):
+        - XAUT
+
+      13 Mainnet Deposit Networks (11 Withdrawal Networks; NEAR and SUI are deposit-only):
+        Deposit & Withdrawal (11):
+          - TRC20    (Tron)
+          - ERC20    (Ethereum)
+          - BEP20    (BNB Smart Chain)
+          - POLYGON  (Polygon)
+          - ARBITRUM (Arbitrum)
+          - OPTIMISM (Optimism)
+          - BASE     (Base)
+          - TON      (TON)
+          - AVAX     (Avalanche)
+          - SOL      (Solana)
+          - PLASMA   (Plasma)
+        Deposit-only (2):
+          - NEAR     (NEAR — deposit-only)
+          - SUI      (Sui — deposit-only)
+
+  - trigger: ":pm-fiats"
+    label: "Paymos: 45 Supported ISO 4217 Fiat Currencies & Minor Units"
+    replace: |-
+      # Paymos Supported ISO 4217 Fiat Currencies (45) & Minor Units
+      # Docs: https://paymos.io/docs/supported-currencies
+
+      0 decimal places (4):
+        CLP, JPY, KRW, VND
+
+      3 decimal places (2):
+        BHD, KWD
+
+      2 decimal places (39):
+        AED, ARS, AUD, BDT, BMD, BRL, CAD, CHF, CNY, CZK, DKK, EUR, GBP,
+        GEL, HKD, HUF, IDR, ILS, INR, LKR, MMK, MXN, MYR, NGN, NOK, NZD,
+        PHP, PKR, PLN, RUB, SAR, SEK, SGD, THB, TRY, TWD, UAH, USD, ZAR
+
+  - trigger: ":pm-statuses"
+    label: "Paymos: 9 Canonical InvoiceStatus Values"
+    replace: |-
+      # Paymos Canonical InvoiceStatus Values (9)
+      # Docs: https://paymos.io/docs/overview
+
+      Non-terminal (4):
+        - awaiting_client   : created; token/network not confirmed yet (only cancellable status)
+        - awaiting_payment  : token/network confirmed; deposit address allocated
+        - confirming        : transfer seen on-chain; waiting for network confirmations
+        - underpaid_waiting : partial payment received; invoice deadline not reached
+
+      Terminal (5):
+        - paid              : settled in full (or within underpayment tolerance); fulfill order
+        - paid_over         : settled above expected amount; credited in full; fulfill order
+        - underpaid         : expired below expected amount; manual review, do not fulfill
+        - expired           : expired without payment
+        - cancelled         : cancelled while in awaiting_client
+
+      Note: paid_late_at is an additive monotonic timestamp on expired/underpaid/cancelled invoices
+      (emits note-only invoice.paid_late) and does not alter status.
+
+  - trigger: ":pm-sandbox"
+    label: "Paymos: Sandbox Simulation Routes (/v1/sandbox/...)"
+    replace: |-
+      # Paymos Sandbox Simulation Routes (same host: https://api.paymos.io)
+      # Use Sandbox keys: pk_test_... (invoices, channels, refunds) or rk_test_... (withdrawals)
+      # Docs: https://paymos.io/docs/testing
+
+      ### 1. Simulate invoice payment (stages: paid, overpaid, underpay, cancel, paid_late, expire)
+      POST https://api.paymos.io/v1/sandbox/invoices/{invoice_id}/simulate-payment
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 pk_test_demo:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "stage": "paid"
+      }
+
+      ### 2. Simulate payment channel deposit (stages: confirming, confirmed, reorged)
+      POST https://api.paymos.io/v1/sandbox/payment-channels/{channel_id}/simulate-deposit
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 pk_test_demo:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "amount": "100.00",
+        "currency": "USDT",
+        "network": "TRC20",
+        "stage": "confirmed"
+      }
+
+      ### 3. Simulate refund outcome (statuses: completed, failed, cancelled)
+      POST https://api.paymos.io/v1/sandbox/refunds/{withdrawal_id}/simulate
+      Content-Type: application/json
+      Authorization: HMAC-SHA256 pk_test_demo:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+      {
+        "status": "completed"
+      }
+
+      ### 4. Simulate withdrawal completion (Payout key rk_test_...; empty body -> body_hash is "")
+      POST https://api.paymos.io/v1/sandbox/withdrawals/{withdrawal_id}/simulate-completion
+      Authorization: HMAC-SHA256 rk_test_demo:<base64_hmac_sha256>
+      X-Request-Timestamp: <unix_seconds>
+
+  - trigger: ":pm-checkout"
+    label: "Paymos: Hosted Checkout URL (checkout.paymos.io)"
+    replace: "https://checkout.paymos.io/invoice/$|$"

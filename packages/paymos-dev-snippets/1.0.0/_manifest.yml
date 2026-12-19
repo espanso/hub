@@ -1,0 +1,7 @@
+name: "paymos-dev-snippets"
+title: "Paymos Crypto Payments Developer Snippets"
+description: "Pure-YAML Espanso snippets for Paymos Merchant API integrators: invoice, payment channel, refund, withdrawal, and sandbox templates, HMAC-SHA256 signing headers, webhook verification checklists, RFC 9457 ProblemDetails responses, and canonical asset, network, fiat currency, and invoice status references."
+version: "1.0.0"
+author: "Paymos Labs"
+homepage: "https://paymos.io/docs/overview"
+tags: ["paymos", "payments", "crypto", "stablecoins", "api", "webhooks", "hmac", "json", "developer", "fintech"]
