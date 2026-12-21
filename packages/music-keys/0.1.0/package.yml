@@ -1,0 +1,190 @@
+# Music symbols and key signatures
+matches:
+  - trigger: ":musharp:"
+    replace: "♯"
+    label: "Sharp · ♯"
+    search_terms: ["music","accidental"]
+  - trigger: ":muflat:"
+    replace: "♭"
+    label: "Flat · ♭"
+    search_terms: ["music","accidental"]
+  - trigger: ":munatural:"
+    replace: "♮"
+    label: "Natural · ♮"
+    search_terms: ["music","cancel accidental"]
+  - trigger: ":mudsharp:"
+    replace: "𝄪"
+    label: "Double sharp · 𝄪"
+    search_terms: ["music","accidental"]
+  - trigger: ":mudflat:"
+    replace: "𝄫"
+    label: "Double flat · 𝄫"
+    search_terms: ["music","accidental"]
+  - trigger: ":muwhole:"
+    replace: "𝅝"
+    label: "Whole note · 𝅝"
+    search_terms: ["music","semibreve"]
+  - trigger: ":muhalf:"
+    replace: "𝅗𝅥"
+    label: "Half note · 𝅗𝅥"
+    search_terms: ["music","minim"]
+  - trigger: ":muquarter:"
+    replace: "♩"
+    label: "Quarter note · ♩"
+    search_terms: ["music","crotchet"]
+  - trigger: ":mueighth:"
+    replace: "♪"
+    label: "Eighth note · ♪"
+    search_terms: ["music","quaver"]
+  - trigger: ":mupair:"
+    replace: "♫"
+    label: "Two beamed eighth notes · ♫"
+    search_terms: ["music","quavers"]
+  - trigger: ":musixteenths:"
+    replace: "♬"
+    label: "Two beamed sixteenth notes · ♬"
+    search_terms: ["music","semiquavers"]
+  - trigger: ":musixteenth:"
+    replace: "𝅘𝅥𝅯"
+    label: "Sixteenth note · 𝅘𝅥𝅯"
+    search_terms: ["music","semiquaver"]
+  - trigger: ":mur1:"
+    replace: "𝄻"
+    label: "Whole rest · 𝄻"
+    search_terms: ["music","semibreve rest"]
+  - trigger: ":mur2:"
+    replace: "𝄼"
+    label: "Half rest · 𝄼"
+    search_terms: ["music","minim rest"]
+  - trigger: ":mur4:"
+    replace: "𝄽"
+    label: "Quarter rest · 𝄽"
+    search_terms: ["music","crotchet rest"]
+  - trigger: ":mur8:"
+    replace: "𝄾"
+    label: "Eighth rest · 𝄾"
+    search_terms: ["music","quaver rest"]
+  - trigger: ":mur16:"
+    replace: "𝄿"
+    label: "Sixteenth rest · 𝄿"
+    search_terms: ["music","semiquaver rest"]
+  - trigger: ":mutreble:"
+    replace: "𝄞"
+    label: "G clef · 𝄞"
+    search_terms: ["music","treble clef"]
+  - trigger: ":mubass:"
+    replace: "𝄢"
+    label: "F clef · 𝄢"
+    search_terms: ["music","bass clef"]
+  - trigger: ":mucclef:"
+    replace: "𝄡"
+    label: "C clef · 𝄡"
+    search_terms: ["music","alto clef","tenor clef"]
+  - trigger: ":mucommon:"
+    replace: "𝄴"
+    label: "Common time · 𝄴"
+    search_terms: ["music","4/4"]
+  - trigger: ":mucut:"
+    replace: "𝄵"
+    label: "Cut time · 𝄵"
+    search_terms: ["music","2/2","alla breve"]
+  - trigger: ":muhold:"
+    replace: "𝄐"
+    label: "Fermata · 𝄐"
+    search_terms: ["music","hold","pause"]
+  - trigger: ":mubreath:"
+    replace: "𝄒"
+    label: "Breath mark · 𝄒"
+    search_terms: ["music","phrasing"]
+  - trigger: ":murepeat:"
+    replace: "𝄆"
+    label: "Left repeat sign · 𝄆"
+    search_terms: ["music","start repeat"]
+  - trigger: ":muend:"
+    replace: "𝄇"
+    label: "Right repeat sign · 𝄇"
+    search_terms: ["music","end repeat"]
+  - trigger: ":mudouble:"
+    replace: "𝄁"
+    label: "Double barline · 𝄁"
+    search_terms: ["music","section break"]
+  - trigger: ":mufinal:"
+    replace: "𝄂"
+    label: "Final barline · 𝄂"
+    search_terms: ["music","end of piece"]
+  - trigger: ":musegno:"
+    replace: "𝄋"
+    label: "Segno · 𝄋"
+    search_terms: ["music","sign"]
+  - trigger: ":mucoda:"
+    replace: "𝄌"
+    label: "Coda · 𝄌"
+    search_terms: ["music","ending"]
+  - trigger: ":mudc:"
+    replace: "𝄊"
+    label: "Da capo · 𝄊"
+    search_terms: ["music","from the beginning"]
+  - trigger: ":muds:"
+    replace: "𝄉"
+    label: "Dal segno · 𝄉"
+    search_terms: ["music","from the sign"]
+  - trigger: ":mu0:"
+    replace: "C major / A minor · no sharps or flats"
+    label: "C major / A minor · no sharps or flats"
+    search_terms: ["key signature","0 accidentals"]
+  - trigger: ":mu1s:"
+    replace: "G major / E minor · F♯"
+    label: "G major / E minor · 1 sharp"
+    search_terms: ["key signature","G major / E minor","G major / E minor"]
+  - trigger: ":mu2s:"
+    replace: "D major / B minor · F♯ C♯"
+    label: "D major / B minor · 2 sharps"
+    search_terms: ["key signature","D major / B minor","D major / B minor"]
+  - trigger: ":mu3s:"
+    replace: "A major / F♯ minor · F♯ C♯ G♯"
+    label: "A major / F♯ minor · 3 sharps"
+    search_terms: ["key signature","A major / F sharp minor","A major / F# minor"]
+  - trigger: ":mu4s:"
+    replace: "E major / C♯ minor · F♯ C♯ G♯ D♯"
+    label: "E major / C♯ minor · 4 sharps"
+    search_terms: ["key signature","E major / C sharp minor","E major / C# minor"]
+  - trigger: ":mu5s:"
+    replace: "B major / G♯ minor · F♯ C♯ G♯ D♯ A♯"
+    label: "B major / G♯ minor · 5 sharps"
+    search_terms: ["key signature","B major / G sharp minor","B major / G# minor"]
+  - trigger: ":mu6s:"
+    replace: "F♯ major / D♯ minor · F♯ C♯ G♯ D♯ A♯ E♯"
+    label: "F♯ major / D♯ minor · 6 sharps"
+    search_terms: ["key signature","F sharp major / D sharp minor","F# major / D# minor"]
+  - trigger: ":mu7s:"
+    replace: "C♯ major / A♯ minor · F♯ C♯ G♯ D♯ A♯ E♯ B♯"
+    label: "C♯ major / A♯ minor · 7 sharps"
+    search_terms: ["key signature","C sharp major / A sharp minor","C# major / A# minor"]
+  - trigger: ":mu1f:"
+    replace: "F major / D minor · B♭"
+    label: "F major / D minor · 1 flat"
+    search_terms: ["key signature","F major / D minor","F major / D minor"]
+  - trigger: ":mu2f:"
+    replace: "B♭ major / G minor · B♭ E♭"
+    label: "B♭ major / G minor · 2 flats"
+    search_terms: ["key signature","B flat major / G minor","Bb major / G minor"]
+  - trigger: ":mu3f:"
+    replace: "E♭ major / C minor · B♭ E♭ A♭"
+    label: "E♭ major / C minor · 3 flats"
+    search_terms: ["key signature","E flat major / C minor","Eb major / C minor"]
+  - trigger: ":mu4f:"
+    replace: "A♭ major / F minor · B♭ E♭ A♭ D♭"
+    label: "A♭ major / F minor · 4 flats"
+    search_terms: ["key signature","A flat major / F minor","Ab major / F minor"]
+  - trigger: ":mu5f:"
+    replace: "D♭ major / B♭ minor · B♭ E♭ A♭ D♭ G♭"
+    label: "D♭ major / B♭ minor · 5 flats"
+    search_terms: ["key signature","D flat major / B flat minor","Db major / Bb minor"]
+  - trigger: ":mu6f:"
+    replace: "G♭ major / E♭ minor · B♭ E♭ A♭ D♭ G♭ C♭"
+    label: "G♭ major / E♭ minor · 6 flats"
+    search_terms: ["key signature","G flat major / E flat minor","Gb major / Eb minor"]
+  - trigger: ":mu7f:"
+    replace: "C♭ major / A♭ minor · B♭ E♭ A♭ D♭ G♭ C♭ F♭"
+    label: "C♭ major / A♭ minor · 7 flats"
+    search_terms: ["key signature","C flat major / A flat minor","Cb major / Ab minor"]
