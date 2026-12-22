@@ -1,0 +1,7 @@
+name: music-keys
+title: Music symbols and key signatures
+description: Type accidentals, notes, rests and clefs, or find a key signature by its major key, relative minor or accidental count.
+version: 0.1.0
+author: ariel-hi
+homepage: "https://copysprig.com/music-symbols/#music-shortcuts"
+tags: ["music", "symbols", "education", "unicode"]
