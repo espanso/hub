@@ -1,0 +1,7 @@
+name: "train-horn-acoustics"
+title: "Train Horn Acoustics"
+description: "Pure-YAML reference snippets for train horn acoustics: inverse-square level change with distance, FRA locomotive-horn sound-level limits, the standard U.S. grade-crossing pattern, and common GCOR/NORAC whistle signals."
+version: "0.1.0"
+author: "Horn Notes"
+homepage: "https://hub.espanso.org/train-horn-acoustics"
+tags: ["train-horn", "acoustics", "railroad", "fra", "reference", "signals"]

@@ -1,0 +1,171 @@
+# train-horn-acoustics — reference snippets for train horn acoustics and US railroad horn signals
+# Pure YAML: no shell commands or external scripts.
+
+matches:
+  - trigger: ":horn-invsq"
+    replace: |
+      Inverse-square (free-field) sound-level change with distance
+      ------------------------------------------------------------
+      For a compact source in a free field, sound pressure level changes as:
+
+        L2 = L1 + 20 * log10(r1 / r2)
+
+      Equivalently, the level falls by about 6 dB (20*log10(2) ≈ 6.02 dB)
+      each time the distance from the source is doubled, and rises by about
+      6 dB each time the distance is halved.
+
+      This is an idealised point-source, spherical-spreading model. A train
+      horn is directional, and ground reflection, atmosphere, barriers, and
+      nearby rolling stock all change the level you actually hear.
+
+  - trigger: ":horn-fra-spl"
+    replace: |
+      FRA locomotive horn sound level — 49 CFR 229.129
+      ------------------------------------------------
+      Each lead locomotive must have a locomotive horn that produces:
+
+        • minimum  96 dB(A)
+        • maximum 110 dB(A)
+
+      measured 100 feet (30.48 m) forward of the locomotive in its
+      direction of travel. The horn must be operable from the engineer's
+      usual position.
+
+      Testing methods, site limits, weather windows, and microphone
+      placement are set out in 49 CFR 229.129(c). The section does not
+      apply to rapid-transit locomotives otherwise subject to Part 229
+      (see 229.129(d)).
+
+      These figures are type/test limits for the locomotive horn, not a
+      prediction of the level at an arbitrary listener position.
+
+  - trigger: ":horn-xing"
+    replace: |
+      U.S. public grade-crossing horn pattern — 49 CFR 222.21
+      ------------------------------------------------------
+      Pattern: two long, one short, one long    (— — o —)
+
+      Under the Train Horn Rule, the lead locomotive (or lead cab car)
+      generally sounds this pattern when approaching a public highway-rail
+      grade crossing, and the pattern is repeated or prolonged until the
+      locomotive occupies the crossing. It may be varied where crossings
+      are spaced closely together.
+
+      Timing (49 CFR 222.21(b)):
+        • Begin at least 15 seconds, but no more than 20 seconds, before
+          the locomotive enters the crossing.
+        • Good-faith exception: not more than 25 seconds if the engineer
+          cannot precisely estimate arrival time.
+        • At speeds over 60 mph, do not begin more than 1/4 mile
+          (1,320 ft / 402 m) in advance, even if that yields less than
+          15 seconds of warning.
+
+      Quiet zones and other exceptions live elsewhere in 49 CFR Part 222.
+      This snippet is a memory aid, not a substitute for the current rule.
+
+  - trigger: ":horn-gcor"
+    replace: |
+      Common GCOR 5.8.2 engine whistle / horn signals
+      ----------------------------------------------
+      Notation: o = short sound, — = longer sound.
+      "Whistle" in GCOR includes the locomotive horn.
+      Confirm against your railroad's current rulebook and special
+      instructions; editions and special instructions vary.
+
+        (1) succession of short sounds
+            Persons or livestock on the track at other than a crossing;
+            also an emergency warning (for example, a derailment).
+        (2) —
+            When stopped: air brakes applied, pressure equalized.
+        (3) — —
+            Release brakes. Proceed.
+        (4) o o
+            Acknowledgement of any signal not otherwise provided for.
+        (5) o o o
+            When stopped, back up; acknowledgement of a hand signal to
+            back up.
+        (6) o o o o
+            Request for a signal to be given or repeated if not understood.
+        (7) — — o —
+            Approaching a public crossing at grade with the engine in front.
+            Prolong or repeat until the engine occupies the crossing.
+            Typical timing in GCOR: above 45 mph, start at or about the
+            crossing sign but not more than 1/4 mile before the crossing;
+            at 45 mph or less, start 15-20 seconds before entering.
+        (8) — o
+            Approaching men or equipment on or near the track, regardless
+            of whistle prohibitions. After the initial warning, signal (4)
+            is sounded intermittently until the head end has passed.
+
+      Signals (1), (7), and (8) cannot be replaced by other forms of
+      communication. The whistle may be used as a warning at any time.
+
+  - trigger: ":horn-norac"
+    replace: |
+      Common NORAC Rule 19 engine whistle or horn signals
+      --------------------------------------------------
+      Notation: o = short sound, — = long sound.
+      Confirm against your railroad's current NORAC edition and special
+      instructions. Summary below follows the widely used Rule 19 list
+      (including the 12th edition, effective 1 January 2024).
+
+        (a) —
+            Crew members apply brakes.
+        (b) — — o —
+            1. Approaching a public highway-rail crossing at grade (and
+               at a whistle sign such as W or W/MX) with the engine in
+               front: start at least 15 seconds but not more than
+               20 seconds before occupying the crossing; prolong or
+               repeat until the engine occupies the crossing (until the
+               last crossing, if there are several). Over 60 mph, do not
+               start more than 1/4 mile in advance, even if that is less
+               than 15 seconds of warning.
+            2. Approaching and passing standing trains.
+        (c) succession of sounds
+            Alarm when persons or livestock are on the track at other
+            than a highway crossing; also an emergency warning. Other
+            trains hearing it must stop until it is safe to proceed.
+        (d) — o
+            Approaching roadway workers or their equipment on or near
+            the track, regardless of whistle prohibitions. After this
+            initial warning, two short sounds are used intermittently
+            until the head end has passed.
+        (e) o o o
+            When stopped, back up; acknowledgement of a hand signal to
+            back up.
+        (f) o o
+            Acknowledgement of a stop signal other than a fixed signal;
+            acknowledgement of any other signal not otherwise provided for.
+        (g) o o o o
+            Call for signals.
+
+      Unnecessary use of the whistle or horn is prohibited. Quiet-zone
+      and failure-of-horn procedures are also in Rule 19.
+
+  - trigger: ":horn-units"
+    replace: |
+      Train horn reference conversions and example levels
+      --------------------------------------------------
+      Distance
+        100 ft          = 30.48 m
+        1/4 mile        = 1,320 ft = 402.336 m
+
+      Level units
+        FRA horn limits in 49 CFR 229.129 are stated in dB(A):
+        A-weighted decibels, not unweighted dB.
+
+      Inverse-square example (ideal free-field only), using 100 dB(A)
+      at 100 ft as a mid-range illustration inside the 96-110 dB(A)
+      FRA test window — not a claimed output of any particular horn:
+
+        Distance      Approx. level
+        25 ft         112 dB(A)
+        50 ft         106 dB(A)
+        100 ft        100 dB(A)
+        200 ft         94 dB(A)
+        400 ft         88 dB(A)
+        800 ft         82 dB(A)
+        1,320 ft       78 dB(A)
+
+      Computed from L2 = L1 + 20*log10(r1/r2), rounded to the nearest
+      decibel. Real outdoor levels will differ.
