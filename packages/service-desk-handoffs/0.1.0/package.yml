@@ -1,0 +1,60 @@
+matches:
+  - trigger: ":desk-slot"
+    label: "Client reschedule text"
+    form: |-
+      Hi [[name]], I can move [[service]] to [[date_time_and_zone]]. I can hold that opening until [[reply_deadline]]. Would you like me to confirm it?
+
+  - trigger: ":desk-shift"
+    label: "Missed clock-out correction note"
+    form: |-
+      For [[shift_date]], the record shows [[recorded_entry]]. My actual finish was [[time]], with [[unpaid_break]]. [[supporting_detail]] can help verify it. Please let me know when the entry is updated.
+
+  - trigger: ":desk-scope"
+    label: "Change-order request text"
+    form: |-
+      The original quote covers [[included_work]]. You also asked for [[new_work]]. That would add [[amount]] and change the finish to [[date]]. Please confirm the change in writing before I schedule it.
+
+  - trigger: ":desk-renew"
+    label: "Subscription cancellation follow-up"
+    form: |-
+      I cancelled [[service]] on [[date]]. My confirmation is [[reference]]. The account still shows [[status]]. Please confirm the final access date and whether any further charge is scheduled.
+
+  - trigger: ":desk-waitlist"
+    label: "Waitlist opening text"
+    form: |-
+      A [[service]] spot has opened on [[date_and_time]]. It is available until [[deadline]]. Reply [[reply_word]] if you would like it. I will send a separate confirmation once it is booked.
+
+  - trigger: ":desk-makeup"
+    label: "Makeup lesson confirmation"
+    form: |-
+      We have moved the missed [[original_session]] to [[new_session]]. This uses [[credit_or_arrangement]]. Meet at [[location]]. Please reply if any detail is different from your record.
+
+  - trigger: ":desk-allowance"
+    label: "Estimate allowance clarification"
+    form: |-
+      The estimate allows [[amount]] for [[item_and_quantity]], based on [[assumption]]. Your selected option is [[actual_price]]. The difference is [[change]]. Would you like the quote revised before ordering?
+
+  - trigger: ":desk-sitevisit"
+    label: "Site visit preparation request"
+    form: |-
+      Ahead of [[visit_time]], could you send a photo of [[view]] and the [[measurement]]? On arrival I will need [[access_detail]]. That will let me check [[decision]] on site.
+
+  - trigger: ":desk-cover"
+    label: "Shift swap confirmation"
+    form: |-
+      I can cover [[their_shift]] if you cover [[my_shift]]. [[approver]] needs to confirm before the schedule changes. Once approved, I will [[handoff]].
+
+  - trigger: ":desk-handoff"
+    label: "Unfinished job shift handoff"
+    form: |-
+      At handoff, [[completed_work]] is finished. [[remaining_item]] is still open because [[reason]]. Start with [[next_action]]. The supporting record is [[location]].
+
+  - trigger: ":desk-billing"
+    label: "Duplicate charge inquiry"
+    form: |-
+      I see two entries for [[service_or_order]], dated [[first_date]] and [[second_date]], for [[amounts]]. I expected [[expected_charge]]. Could you check whether both are final and identify the order behind each?
+
+  - trigger: ":desk-closeout"
+    label: "Small-job completion handoff"
+    form: |-
+      Completed today: [[finished_work]]. The open item is [[item]], assigned to [[person]]. We agreed to check it on [[date]]. The relevant photo or job reference is [[reference]].
