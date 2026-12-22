@@ -1,6 +1,6 @@
 # Package espanso pour la traduction
 
-[![en](https://img.shields.io/badge/lang-en-blue.svg)](https://github.com/ldenis-tech/translate-tools/tree/main/packages/translate-tools/0.1.0/README.md)
+[![en](https://img.shields.io/badge/lang-en-blue.svg)](https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools/0.1.0/README.md)
 
 Ce package utilise les logiciels [LocalTranslate](https://github.com/terslang/LocalTranslate) et [Crow Translate](https://apps.kde.org/crowtranslate/) pour fournir une interface homogène depuis espanso qui couvre différents besoins de traduction.
 

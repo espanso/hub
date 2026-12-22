@@ -1,7 +1,7 @@
 name: "translate-tools"
 title: "Translation package for espanso"
 description: A comprehensive package to translate text with multiple translation engines
-homepage: "https://github.com/ldenis-tech/translate-tools"
+homepage: "https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools"
 version: 0.1.0
 author: ldenis-tech
 tags: ["languages", "translation", "dictionary"]
