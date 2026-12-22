@@ -6,6 +6,8 @@ Write a chord change, a rehearsal cue or the answer key for an ear training clas
 | --- | --- |
 | `B:muflat:maj7 to F:musharp:m` | B♭maj7 to F♯m |
 | `:muquarter: = 96` | ♩ = 96 |
+| `:mucrotchet: = 96` | ♩ = 96 |
+| `:muquaver: :muquaverrest: :muquavers:` | ♪ 𝄾 ♫ |
 | `Hold the C:munatural: for four beats` | Hold the C♮ for four beats |
 | `:mu3s:` | A major / F♯ minor · F♯ C♯ G♯ |
 | `:mu2f:` | B♭ major / G minor · B♭ E♭ |
@@ -40,6 +42,8 @@ Count the sharps (`s`) or flats (`f`) and put the number first. Use `:mu0:` for 
 
 ## Symbols
 
+Use either shortcut in a row. British names work for individual notes, beamed pairs and rests. For example, type `:mucrotchet:` for ♩ and `:mucrotchetrest:` for 𝄽. The closing colon keeps `:muquaver:` from expanding while you type `:muquavers:` or `:muquaverrest:`.
+
 The number in a rest shortcut stands for the note value. For example, `:mur4:` is a quarter rest and `:mur8:` is an eighth rest. The shortcuts for the G, F and C clefs insert the clef symbol alone. The C clef's position on a staff distinguishes alto from tenor.
 
 | Shortcut | Symbol | Name | Code point |
@@ -49,18 +53,18 @@ The number in a rest shortcut stands for the note value. For example, `:mur4:` i
 | `:munatural:` | ♮ | Natural | `U+266E` |
 | `:mudsharp:` | 𝄪 | Double sharp | `U+1D12A` |
 | `:mudflat:` | 𝄫 | Double flat | `U+1D12B` |
-| `:muwhole:` | 𝅝 | Whole note | `U+1D15D` |
-| `:muhalf:` | 𝅗𝅥 | Half note | `U+1D15E` |
-| `:muquarter:` | ♩ | Quarter note | `U+2669` |
-| `:mueighth:` | ♪ | Eighth note | `U+266A` |
-| `:mupair:` | ♫ | Two beamed eighth notes | `U+266B` |
-| `:musixteenths:` | ♬ | Two beamed sixteenth notes | `U+266C` |
-| `:musixteenth:` | 𝅘𝅥𝅯 | Sixteenth note | `U+1D161` |
-| `:mur1:` | 𝄻 | Whole rest | `U+1D13B` |
-| `:mur2:` | 𝄼 | Half rest | `U+1D13C` |
-| `:mur4:` | 𝄽 | Quarter rest | `U+1D13D` |
-| `:mur8:` | 𝄾 | Eighth rest | `U+1D13E` |
-| `:mur16:` | 𝄿 | Sixteenth rest | `U+1D13F` |
+| `:muwhole:` or `:musemibreve:` | 𝅝 | Whole note | `U+1D15D` |
+| `:muhalf:` or `:muminim:` | 𝅗𝅥 | Half note | `U+1D15E` |
+| `:muquarter:` or `:mucrotchet:` | ♩ | Quarter note | `U+2669` |
+| `:mueighth:` or `:muquaver:` | ♪ | Eighth note | `U+266A` |
+| `:mupair:` or `:muquavers:` | ♫ | Two beamed eighth notes | `U+266B` |
+| `:musixteenths:` or `:musemiquavers:` | ♬ | Two beamed sixteenth notes | `U+266C` |
+| `:musixteenth:` or `:musemiquaver:` | 𝅘𝅥𝅯 | Sixteenth note | `U+1D161` |
+| `:mur1:` or `:musemibreverest:` | 𝄻 | Whole rest | `U+1D13B` |
+| `:mur2:` or `:muminimrest:` | 𝄼 | Half rest | `U+1D13C` |
+| `:mur4:` or `:mucrotchetrest:` | 𝄽 | Quarter rest | `U+1D13D` |
+| `:mur8:` or `:muquaverrest:` | 𝄾 | Eighth rest | `U+1D13E` |
+| `:mur16:` or `:musemiquaverrest:` | 𝄿 | Sixteenth rest | `U+1D13F` |
 | `:mutreble:` | 𝄞 | G clef | `U+1D11E` |
 | `:mubass:` | 𝄢 | F clef | `U+1D122` |
 | `:mucclef:` | 𝄡 | C clef | `U+1D121` |

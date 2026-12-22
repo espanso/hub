@@ -20,51 +20,51 @@ matches:
     replace: "𝄫"
     label: "Double flat · 𝄫"
     search_terms: ["music","accidental"]
-  - trigger: ":muwhole:"
+  - triggers: [":muwhole:",":musemibreve:"]
     replace: "𝅝"
     label: "Whole note · 𝅝"
     search_terms: ["music","semibreve"]
-  - trigger: ":muhalf:"
+  - triggers: [":muhalf:",":muminim:"]
     replace: "𝅗𝅥"
     label: "Half note · 𝅗𝅥"
     search_terms: ["music","minim"]
-  - trigger: ":muquarter:"
+  - triggers: [":muquarter:",":mucrotchet:"]
     replace: "♩"
     label: "Quarter note · ♩"
     search_terms: ["music","crotchet"]
-  - trigger: ":mueighth:"
+  - triggers: [":mueighth:",":muquaver:"]
     replace: "♪"
     label: "Eighth note · ♪"
     search_terms: ["music","quaver"]
-  - trigger: ":mupair:"
+  - triggers: [":mupair:",":muquavers:"]
     replace: "♫"
     label: "Two beamed eighth notes · ♫"
     search_terms: ["music","quavers"]
-  - trigger: ":musixteenths:"
+  - triggers: [":musixteenths:",":musemiquavers:"]
     replace: "♬"
     label: "Two beamed sixteenth notes · ♬"
     search_terms: ["music","semiquavers"]
-  - trigger: ":musixteenth:"
+  - triggers: [":musixteenth:",":musemiquaver:"]
     replace: "𝅘𝅥𝅯"
     label: "Sixteenth note · 𝅘𝅥𝅯"
     search_terms: ["music","semiquaver"]
-  - trigger: ":mur1:"
+  - triggers: [":mur1:",":musemibreverest:"]
     replace: "𝄻"
     label: "Whole rest · 𝄻"
     search_terms: ["music","semibreve rest"]
-  - trigger: ":mur2:"
+  - triggers: [":mur2:",":muminimrest:"]
     replace: "𝄼"
     label: "Half rest · 𝄼"
     search_terms: ["music","minim rest"]
-  - trigger: ":mur4:"
+  - triggers: [":mur4:",":mucrotchetrest:"]
     replace: "𝄽"
     label: "Quarter rest · 𝄽"
     search_terms: ["music","crotchet rest"]
-  - trigger: ":mur8:"
+  - triggers: [":mur8:",":muquaverrest:"]
     replace: "𝄾"
     label: "Eighth rest · 𝄾"
     search_terms: ["music","quaver rest"]
-  - trigger: ":mur16:"
+  - triggers: [":mur16:",":musemiquaverrest:"]
     replace: "𝄿"
     label: "Sixteenth rest · 𝄿"
     search_terms: ["music","semiquaver rest"]
