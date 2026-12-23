@@ -1,0 +1,6 @@
+name: "currency-symbols"
+title: "Currency Symbols"
+description: All the unicode currency symbols I could find
+version: 0.1.1
+author: stib
+tags: ["currency", "money", "business"]
