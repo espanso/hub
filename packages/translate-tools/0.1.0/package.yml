@@ -12,10 +12,10 @@ matches:
         type: shell
         params:
           cmd: |
-            if command -v xclip >/dev/null; then
-                xclip -o -selection clipboard
-            elif command -v wl-paste >/dev/null; then
+            if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-paste >/dev/null; then
                 wl-paste -n
+            elif [ -n "$DISPLAY" ] && command -v xclip >/dev/null; then
+                xclip -o -selection clipboard
             else
                 >&2 echo "Unable to find xclip or wl-paste command"
                 exit 1
