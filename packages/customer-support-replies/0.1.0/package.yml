@@ -1,0 +1,92 @@
+matches:
+  - trigger: ":cs-greet"
+    replace: "Hi {{form1.customer_name}}, thank you for contacting [Company]. I am looking into this now and will get back to you shortly."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "customer name: [[customer_name]]"
+  - trigger: ":cs-shipped"
+    replace: "Hi {{form1.customer_name}}, your order has shipped today.\nCarrier: {{form1.carrier}}\nTracking number: {{form1.tracking_number}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "customer name: [[customer_name]]\ncarrier: [[carrier]]\ntracking number: [[tracking_number]]"
+  - trigger: ":cs-delay"
+    replace: "Hi {{form1.customer_name}}, I am sorry, your order is taking longer than expected.\nReason: {{form1.reason}}\nWe expect to ship it by {{d1}}. I will send the tracking number as soon as it ships."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "customer name: [[customer_name]]\nreason: [[reason]]"
+          fields:
+            reason:
+              type: choice
+              values:
+                - "a supplier delay"
+                - "a high number of orders"
+                - "extra production time"
+  - trigger: ":cs-refund"
+    replace: "Your refund has been approved.\nOrder number: {{form1.order_number}}\nThe money goes back to your original payment method within {{form1.refund_time}} business days."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "order number: [[order_number]]\nrefund time: [[refund_time]]"
+          fields:
+            refund_time:
+              type: choice
+              values:
+                - "1 to 2"
+                - "3 to 5"
+                - "5 to 10"
+  - trigger: ":cs-moreinfo"
+    replace: "To look into this, I need a little more information:\n1) Your order number or account email\n2) What you expected to happen and what happened instead\n3) A screenshot, if you have one"
+  - trigger: ":cs-return"
+    replace: "Your return request has been received.\nOrder number: {{form1.order_number}}\nReason: {{form1.reason}}\nPlease reply with a photo of the item and I will send the return instructions."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "order number: [[order_number]]\nreason: [[reason]]"
+          fields:
+            reason:
+              type: choice
+              values:
+                - "wrong size"
+                - "wrong color"
+                - "damaged item"
+                - "wrong item sent"
+  - trigger: ":cs-outofstock"
+    replace: "The item you asked about ({{form1.item}}) is out of stock right now. I am sorry for the trouble.\nI will let you know as soon as it is available again."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "item: [[item]]"
+  - trigger: ":cs-thanks"
+    replace: "Hi {{form1.customer_name}}, thank you for taking the time to leave a review. It means a lot to our team."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "customer name: [[customer_name]]"
+  - trigger: ":cs-closed"
+    replace: "Our support desk is closed for today.\nWe answer messages in the order they arrive and will reply {{form1.reply_time}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "reply time: [[reply_time]]"
+          fields:
+            reply_time:
+              type: choice
+              values:
+                - "tomorrow morning"
+                - "on the next business day"
