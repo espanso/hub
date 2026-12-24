@@ -1,0 +1,16 @@
+name: kilohinta
+title: Kilohinta - Coffee Price Per Kilo
+description: >-
+  Finnish kilohinta (price per kilo) snippets for Espanso: the EUR/kg
+  formula, per-pack-size multipliers for common coffee bag sizes
+  (100-1000 g) and worked examples, so offers can be compared by
+  EUR/kg instead of pack price.
+version: 1.0.0
+author: Kahvi Tarjous
+homepage: https://kahvitarjous.com/kahvin-kilohinta/
+tags:
+  - coffee
+  - finland
+  - kilohinta
+  - price-per-kilo
+  - shopping
