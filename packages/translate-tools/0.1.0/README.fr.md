@@ -1,6 +1,6 @@
 # Package espanso pour la traduction
 
-[![en](https://img.shields.io/badge/lang-en-blue.svg)](https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools/0.1.0/README.md)
+[Une version anglaise de ce document est disponible ici.](https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools/0.1.0/README.md)
 
 Ce package utilise les logiciels [LocalTranslate](https://github.com/terslang/LocalTranslate) et [Crow Translate](https://apps.kde.org/crowtranslate/) pour fournir une interface homogène depuis espanso qui couvre différents besoins de traduction.
 
@@ -26,7 +26,7 @@ Avantages :
 Inconvénients :
 
 - si vous voulez traduire avec l'intelligence artificielle localement il vous faudra une carte graphique suffisamment puissante pour avoir de bonnes performances
-  
+
 Ce package est disponible pour Linux uniquement.
 
 ## Installation
@@ -85,6 +85,16 @@ Aucune configuration n'est requise.
 
 Pour les traductions avec l'inteligence artificielle, il faut configurer le service de votre choix dans l'onglet `LocalAI` des paramètres de l'application.
 
+## Activation des moteurs de traduction en ligne
+
+> **Avertissement**
+>
+> Ce package envoie le contenu de votre presse-papier à des services en ligne pour en effectuer la traduction. Des informations sensibles (mot de passe par exemple) sont donc susceptibles d'être transmise en clair à un tiers. C'est pour cela que par défaut tous les moteurs de traduction en ligne sont désactivés. N'activez que les moteurs de traduction voulus.
+
+Pour activer un moteur en ligne (Google, Yandex, Bing, DeepL, LibreTranslate, MyMemory, Reverso ou OpenAI), ouvrez le fichier `engines.yml` contenu dans ce package et mettez la variable correspondante à `yes`.
+
+Notez que ces changements ne seront pas préservés lors d'une mise à jour du package. Vous devrez donc à nouveau activer les moteurs de traduction souhaités.
+
 ## Usage
 
 ### Depuis espanso
@@ -93,17 +103,17 @@ Ce package traduit le contenu du presse-papier avec le moteur de traduction, la 
 
 Exemples de déclencheurs (pour traduire du français vers l'anglais) :
 
-| Déclencheur   | Moteur de traduction |
-| ------------- | -------------------- |
-| :**l**t>fr:en | **L**ocalTranslate   |
-| :**g**t>fr:en | **G**oogle           |
-| :**y**t>fr:en | **Y**andex           |
-| :**b**t>fr:en | **B**ing             |  
-| :**d**l>fr:en | **D**eepL            |
-| :**i**t>fr:en | L**i**breTranslate   |
-| :**m**t>fr:en | **M**yMemory         |
-| :**r**t>fr:en | **R**everso          |
-| :**o**t>fr:en | **O**penAI           |
+| Déclencheur    | Moteur de traduction |
+| -------------- | -------------------- |
+| :**l**t/fr/en/ | **L**ocalTranslate   |
+| :**g**t/fr/en/ | **G**oogle           |
+| :**y**t/fr/en/ | **Y**andex           |
+| :**b**t/fr/en/ | **B**ing             |
+| :**d**t/fr/en/ | **D**eepL            |
+| :**i**t/fr/en/ | L**i**breTranslate   |
+| :**m**t/fr/en/ | **M**yMemory         |
+| :**r**t/fr/en/ | **R**everso          |
+| :**o**t/fr/en/ | **O**penAI           |
 
 Pour obtenir la liste des codes utilisables avec [LocalTranslate](https://github.com/terslang/LocalTranslate), utilisez cette commande :
 
@@ -123,9 +133,7 @@ Ou celle-ci pour une installation avec flatpak :
 flatpak run org.kde.CrowTranslate --codes
 ```
 
-Voici une démonstration à vitesse réelle :
-
-![demo](./demo.gif)
+[Une démonstration à vitesse réelle est disponible ici.](https://nidimg.fr/7vs2v2ztt6.gif)
 
 ### Avec l'interface graphique
 

@@ -1,6 +1,6 @@
 # Espanso package for translation
 
-[![en](https://img.shields.io/badge/lang-fr-green.svg)](https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools/0.1.0/README.fr.md)
+[A french version of this document is available here.](https://github.com/ldenis-tech/espanso-hub/tree/translate-tools/packages/translate-tools/0.1.0/README.fr.md)
 
 This package uses the [LocalTranslate](https://github.com/terslang/LocalTranslate) and [Crow Translate](https://apps.kde.org/crowtranslate/) software to provide a unified interface from Espanso that covers different translation needs.
 
@@ -85,6 +85,16 @@ No configuration is required.
 
 For translations using artificial intelligence, you need to configure the service of your choice in the `LocalAI` tab of the application settings.
 
+## Activating online translation engines
+
+> **Warning**
+>
+> This package sends the content of your clipboard to online services for translation. Sensitive information (such as passwords) may therefore be transmitted in plain text to a third party. For this reason, all online translation engines are disabled by default. Only activate the translation engines you want to use.
+
+To activate an online engine (Google, Yandex, Bing, DeepL, LibreTranslate, MyMemory, Reverso, or OpenAI), open the `engines.yml` file contained in this package and set the corresponding variable to `yes`.
+
+Please note that these changes will not be preserved during a package update. You will therefore need to reactivate the desired translation engines.
+
 ## Usage
 
 ### From Espanso
@@ -93,17 +103,17 @@ This package translates the clipboard content using the translation engine, sour
 
 Examples of triggers (to translate from French to English):
 
-| Trigger   | Translation Engine |
-| ------------- | -------------------- |
-| :**l**t>fr:en | **L**ocalTranslate   |
-| :**g**t>fr:en | **G**oogle           |
-| :**y**t>fr:en | **Y**andex           |
-| :**b**t>fr:en | **B**ing             |
-| :**d**l>fr:en | **D**eepL            |
-| :**i**t>fr:en | L**i**breTranslate   |
-| :**m**t>fr:en | **M**yMemory         |
-| :**r**t>fr:en | **R**everso          |
-| :**o**t>fr:en | **O**penAI           |
+| Trigger        | Translation Engine   |
+| -------------- | -------------------- |
+| :**l**t/fr/en/ | **L**ocalTranslate   |
+| :**g**t/fr/en/ | **G**oogle           |
+| :**y**t/fr/en/ | **Y**andex           |
+| :**b**t/fr/en/ | **B**ing             |
+| :**d**t/fr/en/ | **D**eepL            |
+| :**i**t/fr/en/ | L**i**breTranslate   |
+| :**m**t/fr/en/ | **M**yMemory         |
+| :**r**t/fr/en/ | **R**everso          |
+| :**o**t/fr/en/ | **O**penAI           |
 
 To get the list of codes usable with [LocalTranslate](https://github.com/terslang/LocalTranslate), use this command:
 
@@ -123,9 +133,7 @@ Or this one for a flatpak installation:
 flatpak run org.kde.CrowTranslate --codes
 ```
 
-Here is a real-time demonstration:
-
-![demo](./demo.gif)
+[A real-time demonstration is available here.](https://nidimg.fr/7vs2v2ztt6.gif)
 
 ### With the Graphical Interface
 
