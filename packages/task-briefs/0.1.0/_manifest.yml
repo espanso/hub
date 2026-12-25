@@ -1,0 +1,7 @@
+name: task-briefs
+title: Task Briefs
+description: Draft a task, revise one detail, pause work or request a handover in English or Simplified Chinese.
+homepage: https://github.com/octer-ai/skydive_worker
+version: 0.1.0
+author: Octer
+tags: [productivity, writing, collaboration, bilingual]
