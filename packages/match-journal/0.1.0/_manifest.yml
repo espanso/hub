@@ -1,0 +1,7 @@
+name: match-journal
+title: Match Journal
+description: Plain-text review cards for timed games, position studies, rematches and club sessions.
+version: 0.1.0
+author: Poyesh Software
+homepage: https://github.com/poyeshsoftware/espanso-match-journal
+tags: [games, chess, backgammon, notes, markdown]
