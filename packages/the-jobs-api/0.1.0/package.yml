@@ -1,0 +1,25 @@
+matches:
+  - trigger: ":joblist"
+    replace: "{{shortlist}}"
+    vars:
+      - name: search
+        type: form
+        params:
+          layout: |
+            What kind of job are you looking for?
+            Title [[role]]
+            Source [[source]]
+          fields:
+            source:
+              type: choice
+              values:
+                - Daily US sample
+                - Account (uses credits)
+      - name: shortlist
+        type: script
+        params:
+          args:
+            - python3
+            - "%CONFIG%/match/packages/the-jobs-api/shortlist.py"
+            - "{{search.role}}"
+            - "{{search.source}}"

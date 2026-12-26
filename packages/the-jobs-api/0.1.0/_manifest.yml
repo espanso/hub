@@ -1,0 +1,6 @@
+name: the-jobs-api
+title: Job shortlist
+description: Type a role to insert up to three job openings with employer names and original links.
+version: 0.1.0
+author: Ahmed Hasswa
+tags: ["jobs", "career", "search"]
