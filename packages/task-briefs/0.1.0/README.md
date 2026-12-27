@@ -12,7 +12,21 @@ Two drafts are underway. “Make it Friday” is easy to type and surprisingly h
 
 Each trigger opens a built-in Espanso form. Use short phrases. For a handover, **done** and **next** describe the finished step and next action. For a review, **mistake** is the error you want to prevent.
 
-在空白笔记里输入 `:jianbao-gai`，依次填写「海报」「周四」「周五」。检查生成的草稿是否只改动了海报交期。交接时填好接手人、已完成事项和下一步，复盘时写清要避免的错误。
+### 简体中文示例 · Try the Chinese forms
+
+Use an ASCII colon and the pinyin triggers below. The field names are in English. The values can be Chinese. Try these in a blank note before using them in a conversation.
+
+在空白笔记中用半角冒号输入拼音触发词。表单字段名是英文，内容可以直接填中文。
+
+**1. 只改一项需求**　输入 `:jianbao-gai`。把 `task`（事项）填为「海报」，`previous`（原要求）填为「周四」，`replacement`（新要求）填为「周五」。
+
+> 只改「海报」这一项，把「周四」改成「周五」，其他要求照旧。如果已经交付，先告诉我发的是哪一版，暂时别重发。
+
+**2. 交接未完成的工作**　输入 `:jianbao-jie`。在 `task`（事项）填「场地预订」，`owner`（接手人）填「小林」，`done`（已完成）填「核对人数」，`next`（下一步）填「确认投影设备」。
+
+> 「场地预订」交给小林接手。我已经完成了核对人数，接下来要做的是确认投影设备。请在这里确认接手，避免重复做。
+
+其余三个表单中，`deadline` 填时间，如「周三中午」，`deliverable` 填输出物，如「座位表」，`mistake` 填需要避免的问题，如「漏掉临时变更」。暂停表单只需填 `task`。
 
 These templates only draft plain text. Review the wording and recipient yourself. A pause request cannot stop an action by itself. No scripts, clipboard inputs, links in the expansions, or account required.
 
