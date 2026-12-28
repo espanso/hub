@@ -1,6 +1,6 @@
 name: usdc-networks
 title: USDC Networks
-description: Choose a USDC network for payment notes, check a token identifier or insert a Bitpont swap or bridge link.
+description: Request USDC on a specific network, confirm it with the recipient or pause a payment if details differ.
 homepage: https://www.bitpont.com/help/bridge/
 version: 0.1.0
 author: viorelbrisc
