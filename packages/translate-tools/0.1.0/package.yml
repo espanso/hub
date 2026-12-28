@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+matches:
+
+  # LocalTranslate
+  - regex: ":lt/(?P<fromlang>ar|az|be|bg|bn|bs|ca|cs|da|de|el|en|es|et|fa|fi|fr|gu|he|hi|hr|hu|id|is|it|ja|kn|ko|lt|lv|ml|ms|mt|nb|nl|nn|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|te|tr|uk|vi|zh)/(?P<tolang>ar|az|be|bg|bn|bs|ca|cs|da|de|el|en|es|et|fa|fi|fr|gu|he|hi|hr|hu|id|is|it|ja|kn|ko|lt|lv|ml|ms|mt|nb|nl|nn|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|te|tr|uk|vi|zh)/"
+    replace: "{{output}}"
+    vars:
+      # We don't use the clipboard extension to bypass the 2048
+      # bytes limit restriction
+      - name: "clip"
+        type: shell
+        params:
+          cmd: |
+            if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-paste >/dev/null; then
+                wl-paste -n
+            elif [ -n "$DISPLAY" ] && command -v xclip >/dev/null; then
+                xclip -o -selection clipboard
+            else
+                >&2 echo "Unable to find xclip or wl-paste command"
+                exit 1
+            fi
+      - name: "output"
+        type: shell
+        params:
+          cmd: |
+            if ! flatpak run dev.ters.LocalTranslate --from='{{fromlang}}' --to='{{tolang}}' -- "$ESPANSO_CLIP"; then
+                >&2 echo "Failed to translate with LocalTranslate. See flatpak output above"
+                exit 1
+            fi
+
+  # Google, Yandex, Bing, DeepL, LibreTranslate, MyMemory, Reverso, OpenAI
+  - regex: ":(?P<engine>[gybdimro])t/(?P<fromlang>acf|af|aig|ak|am|ar|as|az|ba|bah|be|bem|bg|bho|bjs|bm|bn|bo|br|bs|ca|ceb|ckb_IQ|co|cop|crs|cs|cv|cy|da|de|doi|dsb|dv|dz|ee|el|emj|en|eo|es|et|eu|fa|fi|fil|fn|fo|fr|fy|ga|gcl|gd|gl|gn|gom|gu|gv|gyn|ha|haw|he|hi|hmn|hr|hsb|ht|hu|hy|id|ig|ikt|ilo|is|it|iu|ja|jam|jw|ka|kab|kazlat|kea_CV|kk|kl|km|kmr|kn|ko|kri|ku|ky|la|lb|lg|ln|lo|lt|lus|lv|mai|mfe_MU|mg|mhr|mi|mk|ml|mn|mni|mr|mrj|ms|mt|mww|my|nb|ne|niu|nl|nso|ny|om|or|otq|pa|pap|pis_SB|pl|pot|pov|ppk|prs|ps|pt|qu|rm|rn|ro|ru|rw|sa|sah|sd|sg|si|sjn|sk|sl|sn|so|sq|sr|srn|st|su|sv|svc|sw|syc|ta|te|tet|tg|th|ti|tk|tlh-Latn|tmh|tn|to|tpi|tr|ts|tt|udm|ug|uk|ur|uz|uzbcyr|vi|vic|wls|wo|xh|yi|yo|yua|yue_HK|zdj|zh|zu)/(?P<tolang>acf|af|aig|ak|am|ar|as|az|ba|bah|be|bem|bg|bho|bjs|bm|bn|bo|br|bs|ca|ceb|ckb_IQ|co|cop|crs|cs|cv|cy|da|de|doi|dsb|dv|dz|ee|el|emj|en|eo|es|et|eu|fa|fi|fil|fn|fo|fr|fy|ga|gcl|gd|gl|gn|gom|gu|gv|gyn|ha|haw|he|hi|hmn|hr|hsb|ht|hu|hy|id|ig|ikt|ilo|is|it|iu|ja|jam|jw|ka|kab|kazlat|kea_CV|kk|kl|km|kmr|kn|ko|kri|ku|ky|la|lb|lg|ln|lo|lt|lus|lv|mai|mfe_MU|mg|mhr|mi|mk|ml|mn|mni|mr|mrj|ms|mt|mww|my|nb|ne|niu|nl|nso|ny|om|or|otq|pa|pap|pis_SB|pl|pot|pov|ppk|prs|ps|pt|qu|rm|rn|ro|ru|rw|sa|sah|sd|sg|si|sjn|sk|sl|sn|so|sq|sr|srn|st|su|sv|svc|sw|syc|ta|te|tet|tg|th|ti|tk|tlh-Latn|tmh|tn|to|tpi|tr|ts|tt|udm|ug|uk|ur|uz|uzbcyr|vi|vic|wls|wo|xh|yi|yo|yua|yue_HK|zdj|zh|zu)/"
+    replace: "{{output}}"
+    vars:
+      - name: "clip"
+        type: shell
+        params:
+          cmd: |
+            if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-paste >/dev/null; then
+                wl-paste -n
+            elif [ -n "$DISPLAY" ] && command -v xclip >/dev/null; then
+                xclip -o -selection clipboard
+            else
+                >&2 echo "Unable to find xclip or wl-paste command"
+                exit 1
+            fi
+      - name: "output"
+        type: shell
+        params:
+          cmd: |
+            case '{{engine}}' in
+                g)
+                    if [ '{{googleenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=google
+                    else
+                        echo "Google engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                y)
+                    if [ '{{yandexenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=yandex
+                    else
+                        echo "Yandex engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                b)
+                    if [ '{{bingenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=bing
+                    else
+                        echo "Bing engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                d)
+                    if [ '{{deeplenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=deepl
+                    else
+                        echo "DeepL engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                i)
+                    if [ '{{libretranslateenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=libretranslate
+                    else
+                        echo "LibreTranslate engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                m)
+                    if [ '{{mymemoryenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=mymemory
+                    else
+                        echo "MyMemory engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                r)
+                    if [ '{{reversoenabled}}' = 'yes' ]; then
+                        set -- --translation-provider=mozhi --engine=reverso
+                    else
+                        echo "Reverso engine is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+                o)
+                    if [ '{{openaienabled}}' = 'yes' ]; then
+                        set -- --translation-provider=localai
+                    else
+                        echo "OpenAI endpoint is disabled in translate-tools package"
+                        exit 0
+                    fi
+                    ;;
+            esac
+            if command -v crow >/dev/null 2>&1; then
+                if ! crow --brief $* --source='{{fromlang}}' --translation='{{tolang}}' -- "$ESPANSO_CLIP"; then
+                    >&2 echo "Failed to translate with Crow Translate. See crow output above"
+                    exit 1
+                fi
+            else
+                if ! flatpak run org.kde.CrowTranslate --brief $* --source='{{fromlang}}' --translation='{{tolang}}' -- "$ESPANSO_CLIP"; then
+                    >&2 echo "Failed to translate with Crow Translate. See flatpak output above"
+                    exit 1
+                fi
+            fi

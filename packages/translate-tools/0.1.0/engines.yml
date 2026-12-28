@@ -1,0 +1,43 @@
+# By default, online translation engines are disabled.
+# Activate only those you trust by setting the variable to "yes".
+global_vars:
+  # Google
+  - name: googleenabled
+    type: echo
+    params:
+      echo: no
+  # Yandex
+  - name: yandexenabled
+    type: echo
+    params:
+      echo: no
+  # Bing
+  - name: bingenabled
+    type: echo
+    params:
+      echo: no
+  # DeepL
+  - name: deeplenabled
+    type: echo
+    params:
+      echo: no
+  # LibreTranslate
+  - name: libretranslateenabled
+    type: echo
+    params:
+      echo: no
+  # MyMemory
+  - name: mymemoryenabled
+    type: echo
+    params:
+      echo: no
+  # Reverso
+  - name: reversoenabled
+    type: echo
+    params:
+      echo: no
+  # OpenAI-compatible endpoint
+  - name: openaienabled
+    type: echo
+    params:
+      echo: no
