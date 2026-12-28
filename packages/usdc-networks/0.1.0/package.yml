@@ -1,0 +1,67 @@
+matches:
+  - trigger: ":usdc-net"
+    label: "USDC network for a payment request"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "Arbitrum One (chain 42161)"
+              id: "Native USDC on Arbitrum One (chain 42161). Please confirm the receiving network and address before sending."
+            - label: "Base (chain 8453)"
+              id: "Native USDC on Base (chain 8453). Please confirm the receiving network and address before sending."
+            - label: "Ethereum (chain 1)"
+              id: "Native USDC on Ethereum (chain 1). Please confirm the receiving network and address before sending."
+            - label: "Polygon PoS (chain 137)"
+              id: "Native USDC on Polygon PoS (chain 137). Please confirm the receiving network and address before sending."
+            - label: "Solana mainnet"
+              id: "Native USDC on Solana mainnet. Please confirm the receiving network and address before sending."
+
+  - trigger: ":usdc-token"
+    label: "USDC token identity for verification"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "Arbitrum One · contract"
+              id: "USDC on Arbitrum One (chain 42161) — contract for identification only. Never send funds to this token identifier. 0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+            - label: "Base · contract"
+              id: "USDC on Base (chain 8453) — contract for identification only. Never send funds to this token identifier. 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            - label: "Ethereum · contract"
+              id: "USDC on Ethereum (chain 1) — contract for identification only. Never send funds to this token identifier. 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+            - label: "Polygon PoS · contract"
+              id: "USDC on Polygon PoS (chain 137) — contract for identification only. Never send funds to this token identifier. 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"
+            - label: "Solana · mint"
+              id: "USDC on Solana mainnet — mint for identification only. Never send funds to this token identifier. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+
+  - trigger: ":usdc-route"
+    label: "Bitpont route URL for a USDC bridge or swap"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "USDC · Solana → Arbitrum One"
+              id: "https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/"
+            - label: "USDC · Arbitrum One → Solana"
+              id: "https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/"
+            - label: "USDC · Solana → Base"
+              id: "https://www.bitpont.com/bridge/solana/usdc/base/usdc/"
+            - label: "USDC · Base → Solana"
+              id: "https://www.bitpont.com/bridge/base/usdc/solana/usdc/"
+            - label: "USDC · Solana → Ethereum"
+              id: "https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/"
+            - label: "USDC · Ethereum → Solana"
+              id: "https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/"
+            - label: "USDC · Solana → Polygon PoS"
+              id: "https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/"
+            - label: "USDC · Polygon PoS → Solana"
+              id: "https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/"
+            - label: "Solana · SOL → USDC"
+              id: "https://www.bitpont.com/swap/sol/usdc/"
+            - label: "Solana · USDC → SOL"
+              id: "https://www.bitpont.com/swap/usdc/sol/"
