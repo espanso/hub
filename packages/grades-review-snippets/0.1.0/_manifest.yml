@@ -1,0 +1,7 @@
+name: "grades-review-snippets"
+title: "Review Request and Review Reply Snippets (Grades.com)"
+description: "Snippets for businesses: ask customers for a review by email or text with your review link, and reply to positive, mixed and negative online reviews. Every customer is asked the same way, with no incentives. Plain text only, no scripts."
+version: "0.1.0"
+author: "Grades.com"
+homepage: "https://github.com/smart-sites/grades-espanso"
+tags: ["reviews", "review-request", "customer-service", "small-business", "email", "templates", "grades"]

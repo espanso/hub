@@ -1,0 +1,109 @@
+# grades-review-snippets: review request and review reply snippets for businesses.
+# Plain text and Espanso forms only. No shell commands, no scripts, nothing is sent anywhere.
+#
+# Fair-review rules these texts follow:
+# - Ask every customer the same way. Do not pick only the customers you expect to be happy.
+# - Never offer anything in return for a review (no discounts, gifts or entries).
+# - Show the same review link to everyone.
+
+matches:
+  # Review request by email: the same wording for every customer.
+  - trigger: ":rvemail"
+    replace: |
+      Subject: How did we do, {{form.customer}}?
+
+      Hi {{form.customer}},
+
+      Thank you for choosing {{form.business}}. We would love to hear how it went. Would you take a minute to leave a review? Every review helps other people decide, and it helps us know what to keep doing and what to improve.
+
+      {{form.link}}
+
+      Thank you,
+      {{form.sender}}
+      {{form.business}}
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Customer first name: [[customer]]
+            Business name: [[business]]
+            Review link: [[link]]
+            Your name: [[sender]]
+
+  # Review request by text message: short, the same wording for every customer.
+  - trigger: ":rvtext"
+    replace: "Hi {{form.customer}}, thanks for choosing {{form.business}}. Would you share a quick review of your visit? {{form.link}} Reply STOP to opt out."
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Customer first name: [[customer]]
+            Business name: [[business]]
+            Review link: [[link]]
+
+  # One polite reminder, for customers who have not answered the first request.
+  - trigger: ":rvremind"
+    replace: |
+      Hi {{form.customer}},
+
+      A quick reminder in case our last note got buried: if you have a minute, we would appreciate a review of your experience with {{form.business}}. This is the only reminder we will send.
+
+      {{form.link}}
+
+      Thank you,
+      {{form.business}}
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Customer first name: [[customer]]
+            Business name: [[business]]
+            Review link: [[link]]
+
+  # Reply to a positive review.
+  - trigger: ":rvthanks"
+    replace: "Thank you, {{form.reviewer}}! We are glad you had a good experience with {{form.business}}, and we appreciate you taking the time to write this review. We look forward to seeing you again."
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Reviewer name: [[reviewer]]
+            Business name: [[business]]
+
+  # Reply to a mixed review.
+  - trigger: ":rvmixed"
+    replace: "Thank you for the review, {{form.reviewer}}. We are glad parts of your visit went well, and we hear you on {{form.issue}}. We have shared your feedback with the team. If you would like to tell us more, please contact us at {{form.contact}}."
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Reviewer name: [[reviewer]]
+            What they mentioned (short): [[issue]]
+            Phone or email: [[contact]]
+
+  # Reply to a negative review. Keeps details offline and does not argue in public.
+  - trigger: ":rvsorry"
+    replace: "{{form.reviewer}}, we are sorry to read about your experience, and thank you for telling us. This is not the experience we want anyone to have. We would like to understand what happened. Please contact {{form.name}} at {{form.contact}} so we can talk it through."
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Reviewer name: [[reviewer]]
+            Who they should contact: [[name]]
+            Phone or email: [[contact]]
+
+  # Reply to a review that has a star rating but no text.
+  - trigger: ":rvrating"
+    replace: "Thank you for the rating, {{form.reviewer}}. We appreciate you taking the time to share it."
+    vars:
+      - name: form
+        type: form
+        params:
+          layout: |
+            Reviewer name: [[reviewer]]
