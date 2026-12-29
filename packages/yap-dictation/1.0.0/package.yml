@@ -1,0 +1,135 @@
+matches:
+  - trigger: ":yap-note"
+    replace: |
+      # {{title}} ({{today}})
+
+      ## Summary
+      $|$
+
+      ## Action Items
+      - 
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: title
+        type: form
+        params:
+          layout: "Note title: [[value]]"
+
+  - trigger: ":yap-meeting"
+    replace: |
+      # Meeting Notes: {{topic}}
+      Date: {{today}}
+      Attendees: {{attendees}}
+
+      ## Key Points
+      $|$
+
+      ## Decisions
+      - 
+
+      ## Next Steps
+      - 
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: topic
+        type: form
+        params:
+          layout: "Meeting topic: [[value]]"
+      - name: attendees
+        type: form
+        params:
+          layout: "Attendees: [[value]]"
+
+  - trigger: ":yap-soap"
+    replace: |
+      # Clinical Note ({{today}})
+
+      ## Subjective
+      $|$
+
+      ## Objective
+
+      ## Assessment
+
+      ## Plan
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+
+  - trigger: ":yap-legal"
+    replace: |
+      # Matter Note: {{matter}}
+      Date: {{today}}
+      Confidential / Privileged Work Product
+
+      ## Facts
+      $|$
+
+      ## Issues
+
+      ## Analysis & Next Steps
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: matter
+        type: form
+        params:
+          layout: "Matter name or reference: [[value]]"
+
+  - trigger: ":yap-prompt"
+    replace: |
+      Goal: $|$
+
+      Context:
+      - 
+
+      Constraints:
+      - Keep changes minimal and verified with tests.
+      - Explain any tradeoff clearly.
+
+  - trigger: ":yap-interview"
+    replace: |
+      # Interview Transcript ({{today}})
+      Guest: {{guest}}
+      Topic: {{topic}}
+
+      ## Transcript
+      [00:00] $|$
+
+      ## Quotes & Highlights
+      - 
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: guest
+        type: form
+        params:
+          layout: "Guest name: [[value]]"
+      - name: topic
+        type: form
+        params:
+          layout: "Interview topic: [[value]]"
+
+  - trigger: ":yap-transcribe"
+    replace: "npx -y @yapapp-cc/yap-mcp \"$|\""
+
+  - trigger: ":yap-words"
+    replace: |
+      {
+        "version": 1,
+        "words": [
+          "$|$"
+        ]
+      }
