@@ -1,0 +1,7 @@
+author: "themedicalpenguin"
+description: A package containing the symbols I needed for my first semester physics course.
+name: physics-symbols
+title: Physics Symbols
+version: 0.1.0
+homepage: "https://github.com/themedicalpenguin/physics-symbols"
+tags: ["physics"]
