@@ -1,0 +1,1 @@
+This is a package with all the things I wanted to be easier to type during my physics 1 course. If you have anything you'd like me to add, feel free to reach out to nutcracker105@gmail.com.

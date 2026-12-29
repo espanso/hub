@@ -1,0 +1,21 @@
+matches:
+  - trigger: ":vec"
+    replace: "\u20D7"
+
+  - trigger: ":hat"
+    replace: "\u0302"
+
+  - trigger: ":bar"
+    replace: "\u0304"
+
+  - trigger: ":dotp"
+    replace: "\u22C5"
+
+  - trigger: ":crossp"
+    replace: "\u2A2F"
+
+  - trigger: ":parallel"
+    replace: "\u2225"
+
+  - trigger: "perpendicular"
+    replace: "\u27C2"
