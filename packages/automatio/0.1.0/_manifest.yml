@@ -1,0 +1,7 @@
+name: "automatio"
+title: "Automatio web agent"
+description: "Search the web, read a page or ask an AI agent a question in any text field, and get the result typed where you write."
+version: "0.1.0"
+author: "Automatio"
+homepage: "https://github.com/automatio-co/automatio-espanso"
+tags: ["AI", "agent", "web search", "research", "assistant", "Automatio"]

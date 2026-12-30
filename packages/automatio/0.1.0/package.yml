@@ -1,0 +1,89 @@
+# Automatio: web search, page text and an AI agent in every text field.
+#
+# All work is done by automatio.py in this folder (Python 3, standard library only).
+# Each match starts it with one command that both default shells of Espanso can read:
+#   - macOS and Linux (sh, bash, zsh) run line 1 and stop there.
+#   - Windows PowerShell takes "<#" in line 1 for the start of a comment that ends in
+#     line 2, and runs line 3. The "set" before it does nothing in both.
+# What you type in a form reaches the script as Espanso's own ESPANSO_... environment
+# variables. It is never a part of a command.
+
+matches:
+  # Search the web and type the pages found, with their addresses.
+  - trigger: ":websearch"
+    replace: "{{result}}"
+    vars:
+      - name: web
+        type: form
+        params:
+          layout: "Search the web\n[[query]]"
+      - name: result
+        type: shell
+        params:
+          cmd: |
+            set `# <#` --; python3 "$CONFIG/match/packages/automatio/automatio.py" search; exit
+            #>
+            $p = "$env:CONFIG\match\packages\automatio\automatio.py"; if (Get-Command py -EA 0) { py -3 $p search } else { python $p search }
+
+  # Type the text of a web page, as Markdown.
+  - trigger: ":webread"
+    replace: "{{result}}"
+    vars:
+      - name: web
+        type: form
+        params:
+          layout: "Address of the page\n[[url]]"
+      - name: result
+        type: shell
+        params:
+          cmd: |
+            set `# <#` --; python3 "$CONFIG/match/packages/automatio/automatio.py" read; exit
+            #>
+            $p = "$env:CONFIG\match\packages\automatio\automatio.py"; if (Get-Command py -EA 0) { py -3 $p read } else { python $p read }
+
+  # Give an AI agent a question. It waits 45 seconds for the answer.
+  - trigger: ":webask"
+    replace: "{{result}}"
+    vars:
+      - name: web
+        type: form
+        params:
+          layout: "Ask the Automatio agent\n[[question]]"
+          fields:
+            question:
+              multiline: true
+      - name: result
+        type: shell
+        params:
+          cmd: |
+            set `# <#` --; python3 "$CONFIG/match/packages/automatio/automatio.py" ask; exit
+            #>
+            $p = "$env:CONFIG\match\packages\automatio\automatio.py"; if (Get-Command py -EA 0) { py -3 $p ask } else { python $p ask }
+
+  # Type the answer of the last question, when it took longer.
+  - trigger: ":webanswer"
+    replace: "{{result}}"
+    vars:
+      - name: result
+        type: shell
+        params:
+          cmd: |
+            set `# <#` --; python3 "$CONFIG/match/packages/automatio/automatio.py" answer; exit
+            #>
+            $p = "$env:CONFIG\match\packages\automatio\automatio.py"; if (Get-Command py -EA 0) { py -3 $p answer } else { python $p answer }
+
+  # Save your Automatio API key. Do this one time.
+  - trigger: ":webkey"
+    replace: "{{result}}"
+    vars:
+      - name: web
+        type: form
+        params:
+          layout: "Your Automatio API key, from automatio.ai/integrations?tab=api-keys\n[[key]]"
+      - name: result
+        type: shell
+        params:
+          cmd: |
+            set `# <#` --; python3 "$CONFIG/match/packages/automatio/automatio.py" key; exit
+            #>
+            $p = "$env:CONFIG\match\packages\automatio\automatio.py"; if (Get-Command py -EA 0) { py -3 $p key } else { python $p key }
