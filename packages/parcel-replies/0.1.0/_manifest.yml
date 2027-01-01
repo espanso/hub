@@ -1,0 +1,7 @@
+name: parcel-replies
+title: Parcel replies for customer support
+version: 0.1.0
+description: English and Spanish support replies for parcel pickup, delivery attempts, carrier handoffs and returns, with optional paid calling links.
+author: InternationalCall.co
+homepage: https://internationalcall.co/call/parcel-from-abroad
+tags: ["support", "shipping", "spanish"]
