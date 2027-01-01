@@ -26,5 +26,3 @@ Lithuanian typography:
 Install with `espanso install lithuanian-accents`.
 
 **Lietuviškai.** Lietuviškos raidės ir kabutės bet kokia klaviatūra: dvitaškis, raidė ir ženklas, primenantis diakritiką (`:a,` → ą, `:s^` → š, `:e.` → ė, `:u-` → ū). `:kab` įterpia „“ ir palieka žymeklį tarp kabučių.
-
-Made by Justas Arbatauskis, [kokybiskasvetaine.lt](https://kokybiskasvetaine.lt/).

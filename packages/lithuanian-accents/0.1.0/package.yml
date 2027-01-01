@@ -1,45 +1,38 @@
 # Lithuanian letters and quotes for espanso.
+# Homepage: https://kokybiskasvetaine.lt/
 # Letters: a colon, the plain letter, then a mark that looks like the accent:
 #   ,  ogonek (ą ę į ų)   ^  caron (č š ž)   .  dot above (ė)   -  macron (ū)
-# A capital letter in the trigger gives a capital: :S^ -> Š
+# A capital letter in the trigger gives a capital: :C^ -> Č
 
 matches:
   - trigger: ":a,"
     replace: "ą"
-  - trigger: ":A,"
-    replace: "Ą"
+    propagate_case: true
   - trigger: ":c^"
     replace: "č"
-  - trigger: ":C^"
-    replace: "Č"
+    propagate_case: true
   - trigger: ":e,"
     replace: "ę"
-  - trigger: ":E,"
-    replace: "Ę"
+    propagate_case: true
   - trigger: ":e."
     replace: "ė"
-  - trigger: ":E."
-    replace: "Ė"
+    propagate_case: true
   - trigger: ":i,"
     replace: "į"
-  - trigger: ":I,"
-    replace: "Į"
+    propagate_case: true
   - trigger: ":s^"
     replace: "š"
   - trigger: ":S^"
     replace: "Š"
   - trigger: ":u,"
     replace: "ų"
-  - trigger: ":U,"
-    replace: "Ų"
+    propagate_case: true
   - trigger: ":u-"
     replace: "ū"
-  - trigger: ":U-"
-    replace: "Ū"
+    propagate_case: true
   - trigger: ":z^"
     replace: "ž"
-  - trigger: ":Z^"
-    replace: "Ž"
+    propagate_case: true
 
   # Lithuanian quotes and dashes
   - trigger: ":kab"
