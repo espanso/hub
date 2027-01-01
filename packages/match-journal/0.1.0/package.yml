@@ -1,0 +1,63 @@
+matches:
+  - trigger: ":mjturn"
+    replace: |
+      ### Decision $|$
+      Position or replay reference:
+      Time remaining:
+      Two candidates:
+      My prediction before checking:
+      What the reply exposed:
+  - trigger: ":mjcube"
+    replace: |
+      ### Cube decision $|$
+      Match length and score before this game:
+      Crawford status:
+      Cube value and owner:
+      On roll and position ID:
+      My offer decision and expected response:
+      Best and worst next rolls:
+      Reviewed decision and reason:
+  - trigger: ":mjline"
+    replace: |
+      ### Calculation $|$
+      FEN and side to move:
+      Opponent's threat:
+      Candidate A and strongest reply:
+      Candidate B and strongest reply:
+      Final position evaluation:
+      Missed resource:
+  - trigger: ":mjclock"
+    replace: |
+      ### Clock review $|$
+      Starting time and increment or delay:
+      Time before the critical turn:
+      Time spent and alternatives examined:
+      Time needed for the remaining decisions:
+      Next time I will stop calculating when:
+  - trigger: ":mjtrial"
+    replace: |
+      ### Paired trial $|$
+      Initial position and conditions:
+      Trial A, roles and outcome:
+      Trial B, roles reversed and outcome:
+      Factors that changed besides roles:
+      Next controlled comparison:
+  - trigger: ":mjclub"
+    replace: |
+      ## Club session $|$
+      Format and time control:
+      Pairings and byes:
+      Results still to confirm:
+      Position to discuss together:
+      Follow-up owner and due date:
+  - trigger: ":mjretry"
+    replace: |
+      ### Recall $|$
+      Source position:
+      Retry date:
+      Choice before reading the old notes:
+      Confidence and reasoning:
+      Difference from the original analysis:
+      Next review:
+  - trigger: ":mjrow"
+    replace: "| $|$ |  |  |  |"
