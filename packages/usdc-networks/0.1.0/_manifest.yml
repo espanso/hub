@@ -1,0 +1,7 @@
+name: usdc-networks
+title: USDC Networks
+description: Request USDC on a specific network, confirm it with the recipient or pause a payment if details differ.
+homepage: https://www.bitpont.com/help/bridge/
+version: 0.1.0
+author: viorelbrisc
+tags: [finance, usdc, payments, crypto]

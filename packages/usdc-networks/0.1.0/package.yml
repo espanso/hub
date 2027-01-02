@@ -1,0 +1,53 @@
+matches:
+  - trigger: ":usdc-net"
+    label: "USDC network for a payment request"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "Arbitrum One (chain 42161)"
+              id: "Native USDC on Arbitrum One (chain 42161). Please confirm the receiving network and address before sending."
+            - label: "Base (chain 8453)"
+              id: "Native USDC on Base (chain 8453). Please confirm the receiving network and address before sending."
+            - label: "Ethereum (chain 1)"
+              id: "Native USDC on Ethereum (chain 1). Please confirm the receiving network and address before sending."
+            - label: "Polygon PoS (chain 137)"
+              id: "Native USDC on Polygon PoS (chain 137). Please confirm the receiving network and address before sending."
+            - label: "Solana mainnet"
+              id: "Native USDC on Solana mainnet. Please confirm the receiving network and address before sending."
+
+  - trigger: ":usdc-check"
+    label: "Confirm the recipient's USDC network"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "Arbitrum One (chain 42161)"
+              id: "Can you receive native USDC on Arbitrum One (chain 42161)? Please confirm the network in your receiving wallet."
+            - label: "Base (chain 8453)"
+              id: "Can you receive native USDC on Base (chain 8453)? Please confirm the network in your receiving wallet."
+            - label: "Ethereum (chain 1)"
+              id: "Can you receive native USDC on Ethereum (chain 1)? Please confirm the network in your receiving wallet."
+            - label: "Polygon PoS (chain 137)"
+              id: "Can you receive native USDC on Polygon PoS (chain 137)? Please confirm the network in your receiving wallet."
+            - label: "Solana mainnet"
+              id: "Can you receive native USDC on Solana mainnet? Please confirm the network in your receiving wallet."
+
+  - trigger: ":usdc-hold"
+    label: "Pause a USDC payment pending clarification"
+    replace: "{{selection}}"
+    vars:
+      - name: selection
+        type: choice
+        params:
+          values:
+            - label: "Network mismatch"
+              id: "Please hold the payment. The network on the request differs from the one in my wallet. Can we confirm which network to use?"
+            - label: "Different USDC versions"
+              id: "Please hold the payment. My wallet lists more than one version of USDC. Which version does your receiving wallet support?"
+            - label: "Address changed"
+              id: "Please hold the payment. The receiving address has changed. I will confirm it with you through our usual contact channel."
